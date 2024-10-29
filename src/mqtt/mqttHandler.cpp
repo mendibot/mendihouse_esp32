@@ -33,6 +33,7 @@
 //     {
 //         if (msg == "open")
 //         {
+               //led green and short sound 
 //             //LOGIC ESP32 open door
 //             //once done, publish opened door
 //             publishDoorStatus(client, "opened");

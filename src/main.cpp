@@ -5,6 +5,7 @@
 #include <PubSubClient.h>
 #include <WiFiClientSecure.h>
 #include <SPIFFS.h> //system to read files and use portion of flash memory of ESP32 for it
+#include <../src/ledBuzzer/ledBuzzerControl.h>
 
 // Definir los pines SPI
 #define SS_PIN 21   // GPIO 21
@@ -20,6 +21,19 @@ const char *mqtt_server = "10.80.128.11"; // local mosquitto runs in ip machine 
 
 WiFiClient espClient;     // Secure Wi-Fi Client
 PubSubClient client(espClient); // MQTT client
+
+//////////////////////////////////////////////////////////////////////////////
+
+
+// Define pins and timings
+const int greenLedPin = 22;
+// const int redLedPin = 14;
+// const int buzzerPin = 12;
+const int blinkDuration = 100;
+const int blinkInterval = 900;
+
+
+/////////////////////////////////////////////////////////////////////////////////
 
 // Function to read file from SPIFFS
 String readFile(const char *path)
@@ -179,12 +193,14 @@ void setup()
   setup_wifi();         // Conectar a Wi-Fi
   setup_rfid();
   // setup_ssl();           // Setup SSL Certificates
+  setupLedBuzzer(greenLedPin/*, redLedPin, buzzerPin*/);
 
   client.setServer(mqtt_server, mqtt_port); // Set the MQTT broker and port
 }
 
 void loop()
 {
+  blinkLedBuzzer(blinkDuration, blinkInterval);
 
   if (!client.connected())
   {
